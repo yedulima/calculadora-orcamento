@@ -4,8 +4,6 @@ import { calcularPlanosB } from "./operadoraB.js";
 
 const NOMES = { basico: "Básico", standard: "Standard", premium: "Premium" };
 
-// Recebe os valores do input (string, vazio ou null), faz o parse e valida.
-// Retorna { idade, peso, altura } como números, ou null se algum for vazio/inválido.
 export function validarDados(idade, peso, altura) {
 	const dados = {
 		idade: parseFloat(idade),
@@ -27,7 +25,6 @@ export function calcularOrcamento(idade, peso, altura) {
 	const planosA = calcularPlanosA(dados.idade, imc);
 	const planosB = calcularPlanosB(imc);
 
-	// Lista única com os 6 planos, ordenada do mais barato para o mais caro.
 	const planos = [
 		...Object.entries(planosA).map(([tipo, preco]) => ({ operadora: "A", tipo, nome: NOMES[tipo], preco })),
 		...Object.entries(planosB).map(([tipo, preco]) => ({ operadora: "B", tipo, nome: NOMES[tipo], preco })),

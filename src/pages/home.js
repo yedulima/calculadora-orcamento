@@ -1,17 +1,19 @@
 export default {
 	render() {
 		return `
-			<header>
-				<h1>
-					Calculadora de <br>
-					<span>Orçamento</span>
+			<header class="home pagina">
+				<h1 class="home-titulo">
+					<span class="antetitulo">Calculadora de</span>
+					<span class="titulo">Orçamento</span>
 				</h1>
-				<span>
-					Descubra o melhor plano com base <br>
-					no seu perfil!
-				</span>
-				<button id="btn-descobrir-plano">
+
+				<p class="home-texto">
+					Descubra o melhor plano com base no seu perfil!
+				</p>
+
+				<button id="btn-descobrir-plano" class="btn btn-primary" type="button">
 					Descobrir meu plano
+					<span class="icon" aria-hidden="true">arrow_forward</span>
 				</button>
 			</header>
 		`;
@@ -22,6 +24,6 @@ export default {
 
 		btnDescobrirPlano.addEventListener("click", () => {
 			window.location.hash = "#/calcular";
-		})
-	}
+		});
+	},
 };
